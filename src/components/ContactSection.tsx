@@ -1,0 +1,138 @@
+"use client";
+
+import { motion } from "framer-motion";
+import {
+  Instagram,
+  Linkedin,
+  Youtube,
+  ExternalLink,
+  Mail,
+  Phone,
+} from "lucide-react";
+
+const socials = [
+  { icon: Instagram, label: "Instagram", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", href: "#" },
+  { icon: Youtube, label: "YouTube", href: "#" },
+  { icon: ExternalLink, label: "Hotmart", href: "#" },
+];
+
+const ContactSection = () => {
+  return (
+    <section
+      id="contato"
+      className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-background"
+    >
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+        <motion.div
+          className="lg:col-span-6"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="text-primary font-display text-sm font-semibold tracking-widest uppercase mb-4">
+            Contato
+          </p>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground tracking-tight leading-tight mb-8">
+            Vamos construir algo juntos.
+          </h2>
+
+          <div className="space-y-4 mb-10">
+            <a
+              href="tel:+556599242-6838"
+              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Phone className="w-4 h-4 text-primary" />
+              </div>
+              <span className="text-lg">(65) 99242-6838</span>
+            </a>
+            <a
+              href="mailto:paulanaves@gmail.com"
+              className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                <Mail className="w-4 h-4 text-primary" />
+              </div>
+              <span className="text-lg">paulanaves@gmail.com</span>
+            </a>
+          </div>
+
+          <div className="flex gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                className="w-12 h-12 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors"
+              >
+                <s.icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="lg:col-span-6"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <div>
+              <label className="block text-sm font-display font-medium text-foreground mb-2">
+                Nome
+              </label>
+              <input
+                type="text"
+                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                placeholder="Seu nome"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-display font-medium text-foreground mb-2">
+                E-mail
+              </label>
+              <input
+                type="email"
+                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
+                placeholder="seu@email.com"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-display font-medium text-foreground mb-2">
+                Mensagem
+              </label>
+              <textarea
+                rows={4}
+                className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
+                placeholder="Como posso ajudar?"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-primary text-primary-foreground px-8 py-4 rounded-lg font-display font-semibold text-sm tracking-wide hover:scale-[1.02] transition-transform"
+            >
+              Enviar mensagem
+            </button>
+          </form>
+        </motion.div>
+      </div>
+
+      {/* Footer */}
+      <div className="max-w-6xl mx-auto mt-24 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+        <span>© 2026 Paula Naves. Todos os direitos reservados.</span>
+        <a
+          href="https://www.paulanaves.com.br"
+          className="hover:text-foreground transition-colors"
+        >
+          paulanaves.com.br
+        </a>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;

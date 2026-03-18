@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #ee6c2b;
+  --color-primary-10: #c34322;
+  --color-primary-20: #962c2c;
+  --color-olive: #59674c;
+  --color-dark-text: #1f1f1f;
+  --color-white-text: #f8f7f7;
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  scroll-behavior: smooth;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.bg-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: linear-gradient(to top, #1f1f1f, #1f1f1f27);
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.bg1 {
+  background: url("../assets/foto-3.jpg") no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.bg2 {
+  background: url("../assets/foto-1.jpg") no-repeat center / cover;
+}
+.bg3 {
+  background: url("../assets/foto-2.jpg") no-repeat center / cover;
+}
+.bg4 {
+  background: url("../assets/foto-4.jpg") no-repeat center / cover;
+}
