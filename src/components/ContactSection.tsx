@@ -1,5 +1,6 @@
 "use client";
 
+import emailjs from "emailjs-com";
 import { motion } from "framer-motion";
 import {
   Instagram,
@@ -9,6 +10,7 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { useState } from "react";
 
 const socials = [
   { icon: Instagram, label: "Instagram", href: "#" },
@@ -18,6 +20,33 @@ const socials = [
 ];
 
 const ContactSection = () => {
+  const [loading, setLoading] = useState(false);
+
+  function handleSubmit(e: any) {
+    e.preventDefault();
+    setLoading(true);
+
+    const form = e.target;
+
+    emailjs
+      .sendForm(
+        "service_zfxlgrm",
+        "template_wfdln27",
+        form,
+        "7cEMqRrrbcjsQCINW",
+      )
+      .then(() => {
+        alert("Mensagem enviada com sucesso!");
+        form.reset();
+      })
+      .catch((error) => {
+        alert("Erro ao enviar.");
+        console.log(error);
+      });
+
+    setLoading(false);
+  }
+
   return (
     <section
       id="contato"
@@ -80,15 +109,17 @@ const ContactSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         >
-          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
               <label className="block text-sm font-display font-medium text-foreground mb-2">
                 Nome
               </label>
               <input
                 type="text"
+                name="nome"
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                 placeholder="Seu nome"
+                required
               />
             </div>
             <div>
@@ -97,8 +128,10 @@ const ContactSection = () => {
               </label>
               <input
                 type="email"
+                name="email"
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                 placeholder="seu@email.com"
+                required
               />
             </div>
             <div>
@@ -106,9 +139,11 @@ const ContactSection = () => {
                 Mensagem
               </label>
               <textarea
+                name="mensagem"
                 rows={4}
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
                 placeholder="Como posso ajudar?"
+                required
               />
             </div>
             <button
