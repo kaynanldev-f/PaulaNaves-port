@@ -116,7 +116,7 @@ const ContactSection = () => {
               </label>
               <input
                 type="text"
-                name="nome"
+                name="name"
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all"
                 placeholder="Seu nome"
                 required
@@ -139,7 +139,7 @@ const ContactSection = () => {
                 Mensagem
               </label>
               <textarea
-                name="mensagem"
+                name="message"
                 rows={4}
                 className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all resize-none"
                 placeholder="Como posso ajudar?"
