@@ -69,7 +69,7 @@ const ContactSection = () => {
 
           <div className="space-y-4 mb-10">
             <a
-              href="tel:+556599242-6838"
+              href="https://api.whatsapp.com/send?phone=5565992426838&text=Ol%C3%A1%2C%20tudo%20bem%3F"
               className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group"
             >
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
