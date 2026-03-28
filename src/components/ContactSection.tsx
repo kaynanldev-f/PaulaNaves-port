@@ -78,7 +78,7 @@ const ContactSection = () => {
               <span className="text-lg">(65) 99242-6838</span>
             </a>
             <a
-              href="mailto:paulanaves@gmail.com"
+              href="https://mailto:paulanaves@gmail.com"
               className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors group"
             >
               <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
