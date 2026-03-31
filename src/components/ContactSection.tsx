@@ -6,17 +6,33 @@ import {
   Instagram,
   Linkedin,
   Youtube,
-  ExternalLink,
   Mail,
   Phone,
+  ExternalLink,
 } from "lucide-react";
 import { useState } from "react";
 
 const socials = [
-  { icon: Instagram, label: "Instagram", href: "#" },
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Youtube, label: "YouTube", href: "#" },
-  { icon: ExternalLink, label: "Hotmart", href: "#" },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    href: "https://www.instagram.com/paulanaves.projetos",
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/paula-navess/",
+  },
+  {
+    icon: Youtube,
+    label: "YouTube",
+    href: "https://www.youtube.com/@paulanaves",
+  },
+  {
+    icon: ExternalLink,
+    label: "MapaMt",
+    href: "https://mapas.mt.gov.br/agente/60/?utm_source=chatgpt.com&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnq8BrvjUZQwOj98h7lFPPCycXRoOt8mRCm0dp0MgJpCPy-QTJvL42I44PN_c_aem_j7fGBp313s6VoTjSMXTUng#info",
+  },
 ];
 
 const ContactSection = () => {
@@ -161,7 +177,7 @@ const ContactSection = () => {
         <span>© 2026 Paula Naves. Todos os direitos reservados.</span>
         <a
           href="https://www.paulanaves.com.br"
-          className="hover:text-foreground transition-colors"
+          className="hover:opacity-70 transition-colors"
         >
           paulanaves.com.br
         </a>
